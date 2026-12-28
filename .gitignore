@@ -1,0 +1,11 @@
+# Mídia e arquivos pesados ficam fora do repositório
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.png
+*.jpg
+*.webp
+__pycache__/
+.env
+*.key
