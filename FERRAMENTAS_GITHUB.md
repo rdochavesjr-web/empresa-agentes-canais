@@ -63,9 +63,29 @@ Combinação recomendada para a loja: **pandas + planilha bem estruturada** (cus
 | [dequelabs/axe-core](https://github.com/dequelabs/axe-core) | Testes automatizados de acessibilidade para páginas e materiais web do canal para autistas. Não substitui teste com pessoas autistas nem avaliação sensorial do vídeo | MPL-2.0 | **8** |
 | [jacbz/Lofi](https://github.com/jacbz/Lofi) | Gerador de lo-fi para experimentos sonoros; verificar direitos comerciais das músicas geradas antes de publicar/monetizar | Apache-2.0 | **7** |
 
-## Próximos passos sugeridos (aguardando aprovação do Raimundo)
+## Implementação (aprovada e executada em 28/12/2026, custo R$ 0)
 
-1. Testar **faster-whisper** nas legendas do próximo piloto (custo R$ 0).
-2. Testar **ACE-Step** com 2–3 peças lofi e comparar com a música atual do Mike Study, conferindo a licença dos pesos.
-3. Montar o pipeline de upload agendado com os **samples oficiais do YouTube**, verificando quota e auditoria do projeto antes.
-4. Padronizar a precificação semanal da loja em **pandas**, com relatório de margem por produto.
+Scripts e testes em `ferramentas/` na máquina da empresa (fora deste repo,
+que guarda só a documentação):
+
+| Ferramenta | Estado | Evidência do teste |
+|---|---|---|
+| **faster-whisper** 1.2.1 | ✅ instalado e testado | Legenda .srt do piloto da Missão (13,9 s) gerada em ~5 s, pt detectado; modelo `tiny` errou 1 palavra — produção usa `small` |
+| **python-bcb** 0.5.1 + PTAX OData | ✅ instalado e testado | Dólar PTAX R$ 5,6691 e euro R$ 6,0529 (28/12/2026), Selic 13,75% a.a. (SGS 432) |
+| **Piper** 1.9.2 (voz pt-BR Faber) | ✅ já instalado, testado | Frase do Antes da Abertura gerada local, 3,85 s |
+| **pandas** 2.1.4 | ✅ disponível, testado (só leitura) | 640 produtos: 0 abaixo do piso no preço novo; 280 no prejuízo no preço antigo |
+| **API do YouTube** | 📋 só plano | Aguarda aprovação para criar projeto no Google Cloud (quota/auditoria no plano) |
+
+Achados honestos do teste:
+
+- **Yuan não tem PTAX:** a API PTAX do BCB cobre só 10 moedas e CNY não está
+  nela; o `currency.get` do python-bcb 0.5.1 falhou para USD/EUR/CNY, então
+  dólar/euro vêm da API OData oficial do PTAX e a Selic do SGS — tudo BCB.
+- **faster-whisper × PyAV 19:** decode interno incompatível; o script extrai
+  WAV 16 kHz com ffmpeg e passa o áudio direto.
+
+## Próximos passos (aguardando aprovação do Raimundo)
+
+1. Testar **ACE-Step** com 2–3 peças lofi e comparar com a música atual do Mike Study, conferindo a licença dos pesos.
+2. Criar o projeto da **API do YouTube** (Google Cloud + OAuth + auditoria) para upload agendado.
+3. Fonte primária para o **yuan** no mini jornal (PTAX não cobre CNY).
